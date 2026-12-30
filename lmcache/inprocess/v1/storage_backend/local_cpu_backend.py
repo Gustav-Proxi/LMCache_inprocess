@@ -30,11 +30,13 @@ from lmcache.inprocess.v1.system_detection import NUMADetector, SystemMemoryDete
 from lmcache.integration.vllm.utils import get_size_bytes
 from lmcache.v1.common.logging import init_logger
 from lmcache.v1.common.utils import _lmcache_nvtx_annotate
-from lmcache.v1.memory_allocators.mixed_memory_allocator import MixedMemoryAllocator
 from lmcache.v1.memory_management import (
     MemoryAllocatorInterface,
     MemoryFormat,
     MemoryObj,
+)
+from lmcache.v1.server_common.memory.allocators.mixed_memory_allocator import (
+    MixedMemoryAllocator,
 )
 
 if TYPE_CHECKING:

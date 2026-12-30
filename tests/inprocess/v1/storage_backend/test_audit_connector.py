@@ -17,11 +17,13 @@ from lmcache.inprocess.v1.storage_backend.connector.audit_connector import (
 )
 from lmcache.inprocess.v1.storage_backend.connector.mock_connector import MockConnector
 from lmcache.inprocess.v1.storage_backend.local_cpu_backend import LocalCPUBackend
-from lmcache.v1.memory_allocators.ad_hoc_memory_allocator import AdHocMemoryAllocator
 from lmcache.v1.memory_management import (
     MemoryFormat,
     MemoryObj,
     TensorMemoryObj,
+)
+from lmcache.v1.server_common.memory.allocators.ad_hoc_memory_allocator import (
+    AdHocMemoryAllocator,
 )
 
 

@@ -16,10 +16,12 @@ from lmcache.inprocess.v1.storage_backend import (
     local_cpu_backend as local_cpu_backend_module,
 )
 from lmcache.inprocess.v1.storage_backend.local_cpu_backend import LocalCPUBackend
-from lmcache.v1.memory_allocators.mixed_memory_allocator import MixedMemoryAllocator
 from lmcache.v1.memory_management import (
     MemoryFormat,
     MemoryObj,
+)
+from lmcache.v1.server_common.memory.allocators.mixed_memory_allocator import (
+    MixedMemoryAllocator,
 )
 from tests.inprocess.utils import create_test_memory_obj
 

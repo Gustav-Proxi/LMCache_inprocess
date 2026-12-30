@@ -225,7 +225,7 @@ def async_loop():
 def memory_allocator():
     """Create a memory allocator for testing."""
     # First Party
-    from lmcache.v1.memory_allocators.ad_hoc_memory_allocator import (
+    from lmcache.v1.server_common.memory.allocators.ad_hoc_memory_allocator import (
         AdHocMemoryAllocator,
     )
 

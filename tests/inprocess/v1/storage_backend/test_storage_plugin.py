@@ -28,8 +28,10 @@ from lmcache.inprocess.v1.storage_backend.abstract_backend import (
     StoragePluginInterface,
 )
 from lmcache.inprocess.v1.storage_backend.storage_manager import StorageManager
-from lmcache.v1.memory_allocators.ad_hoc_memory_allocator import AdHocMemoryAllocator
 from lmcache.v1.memory_management import MemoryObj
+from lmcache.v1.server_common.memory.allocators.ad_hoc_memory_allocator import (
+    AdHocMemoryAllocator,
+)
 from tests.inprocess.utils import create_test_memory_obj
 
 

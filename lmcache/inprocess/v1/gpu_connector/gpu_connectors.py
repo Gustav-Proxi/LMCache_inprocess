@@ -32,8 +32,10 @@ from lmcache.v1.common.utils import (
     normalize_kv_and_discover_format,
     resolve_block_stride_and_log_layout,
 )
-from lmcache.v1.memory_allocators.gpu_memory_allocator import GPUMemoryAllocator
 from lmcache.v1.memory_management import MemoryFormat, MemoryObj
+from lmcache.v1.server_common.memory.allocators.gpu_memory_allocator import (
+    GPUMemoryAllocator,
+)
 import lmcache.lmcache_native as lmcache_native
 
 logger = init_logger(__name__)

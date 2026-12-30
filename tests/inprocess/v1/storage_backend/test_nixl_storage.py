@@ -31,7 +31,7 @@ from lmcache.inprocess.v1.storage_backend.nixl_storage_backend import (
     NixlStorageConfig,
 )
 from lmcache.inprocess.v1.transfer_channel.transfer_utils import get_correct_device
-from lmcache.v1.memory_allocators.paged_tensor_memory_allocator import (
+from lmcache.v1.server_common.memory.allocators.paged_tensor_memory_allocator import (  # noqa: E501
     PagedTensorMemoryAllocator,
 )
 

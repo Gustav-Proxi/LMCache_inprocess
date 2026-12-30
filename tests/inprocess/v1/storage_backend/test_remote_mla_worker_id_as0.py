@@ -84,7 +84,7 @@ def test_remote_mla_worker_id_as0(mock_stream):
 
     # Create memory allocator and local backend
     # First Party
-    from lmcache.v1.memory_allocators.ad_hoc_memory_allocator import (
+    from lmcache.v1.server_common.memory.allocators.ad_hoc_memory_allocator import (
         AdHocMemoryAllocator,
     )
 

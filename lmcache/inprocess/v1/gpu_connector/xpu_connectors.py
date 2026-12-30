@@ -21,8 +21,10 @@ from lmcache.v1.common.utils import (
     get_tokens_per_layer,
     normalize_kv_and_discover_format,
 )
-from lmcache.v1.memory_allocators.gpu_memory_allocator import GPUMemoryAllocator
 from lmcache.v1.memory_management import MemoryFormat, MemoryObj
+from lmcache.v1.server_common.memory.allocators.gpu_memory_allocator import (
+    GPUMemoryAllocator,
+)
 import lmcache.lmcache_native as lmcache_native
 
 if TYPE_CHECKING:

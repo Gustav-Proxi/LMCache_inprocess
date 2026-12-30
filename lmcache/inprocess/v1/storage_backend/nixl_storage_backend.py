@@ -73,10 +73,6 @@ from lmcache.inprocess.v1.storage_backend.path_sharder import PathSharder
 from lmcache.inprocess.v1.transfer_channel.transfer_utils import get_correct_device
 from lmcache.integration.vllm.utils import get_size_bytes
 from lmcache.v1.common.logging import init_logger
-from lmcache.v1.memory_allocators.mixed_memory_allocator import MixedMemoryAllocator
-from lmcache.v1.memory_allocators.paged_tensor_memory_allocator import (
-    PagedTensorMemoryAllocator,
-)
 from lmcache.v1.memory_management import (
     MemoryFormat,
     MemoryObj,
@@ -84,6 +80,12 @@ from lmcache.v1.memory_management import (
     _allocate_cpu_memory,
     _allocate_gpu_memory,
     _free_cpu_memory,
+)
+from lmcache.v1.server_common.memory.allocators.mixed_memory_allocator import (
+    MixedMemoryAllocator,
+)
+from lmcache.v1.server_common.memory.allocators.paged_tensor_memory_allocator import (
+    PagedTensorMemoryAllocator,
 )
 
 if TYPE_CHECKING:

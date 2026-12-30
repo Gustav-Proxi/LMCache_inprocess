@@ -31,7 +31,9 @@ from lmcache.v1.distributed.l2_adapters.valkey.worker_pool import (
     GET_MISS,
     ValkeyWorkerPool,
 )
-from lmcache.v1.memory_allocators.pin_memory_allocator import PinMemoryAllocator
+from lmcache.v1.server_common.memory.allocators.pin_memory_allocator import (
+    PinMemoryAllocator,
+)
 from tests.inprocess.conftest import MockSyncGlideClient
 from tests.inprocess.utils import (
     check_mem_obj_equal,

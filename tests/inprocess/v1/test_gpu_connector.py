@@ -19,12 +19,6 @@ from lmcache.inprocess.v1.gpu_connector.gpu_connectors import (
 )
 from lmcache.inprocess.v1.metadata import LMCacheMetadata
 from lmcache.v1.common.utils import get_dtype
-from lmcache.v1.memory_allocators.gpu_memory_allocator import GPUMemoryAllocator
-from lmcache.v1.memory_allocators.paged_tensor_memory_allocator import (
-    PagedTensorMemoryAllocator,
-)
-from lmcache.v1.memory_allocators.pin_memory_allocator import PinMemoryAllocator
-from lmcache.v1.memory_allocators.tensor_memory_allocator import TensorMemoryAllocator
 from lmcache.v1.memory_management import MemoryFormat
 import lmcache.lmcache_native as lmcache_native
 
@@ -35,6 +29,18 @@ if not (torch_dev.is_available() and torch_device_type == "cuda"):
     )
 
 # First Party
+from lmcache.v1.server_common.memory.allocators.gpu_memory_allocator import (
+    GPUMemoryAllocator,
+)
+from lmcache.v1.server_common.memory.allocators.paged_tensor_memory_allocator import (  # noqa: E501
+    PagedTensorMemoryAllocator,
+)
+from lmcache.v1.server_common.memory.allocators.pin_memory_allocator import (
+    PinMemoryAllocator,
+)
+from lmcache.v1.server_common.memory.allocators.tensor_memory_allocator import (
+    TensorMemoryAllocator,
+)
 from tests.inprocess.utils import (
     check_paged_kv_cache_equal,
     check_paged_kv_cache_equal_with_mla,
@@ -86,12 +92,14 @@ def patch_pin_allocator():
             self._unregistered = True
 
     with (
-        patch(
-            "lmcache.v1.memory_allocators.pin_memory_allocator.PinMemoryAllocator.__init__",
+        patch.object(
+            PinMemoryAllocator,
+            "__init__",
             fake_pin_init,
         ),
-        patch(
-            "lmcache.v1.memory_allocators.pin_memory_allocator.PinMemoryAllocator.close",
+        patch.object(
+            PinMemoryAllocator,
+            "close",
             fake_pin_close,
         ),
     ):

@@ -22,10 +22,12 @@ from lmcache.inprocess.utils import CacheEngineKey
 from lmcache.inprocess.v1.config import LMCacheEngineConfig
 from lmcache.inprocess.v1.gpu_connector.gpu_connectors import VLLMPagedMemGPUConnectorV2
 from lmcache.inprocess.v1.metadata import LMCacheMetadata
-from lmcache.v1.memory_allocators.ad_hoc_memory_allocator import AdHocMemoryAllocator
 from lmcache.v1.memory_management import (
     MemoryFormat,
     MemoryObj,
+)
+from lmcache.v1.server_common.memory.allocators.ad_hoc_memory_allocator import (
+    AdHocMemoryAllocator,
 )
 from tests.v1.utils import check_mem_obj_equal as check_mem_obj_equal
 from tests.v1.utils import check_paged_kv_cache_equal as check_paged_kv_cache_equal

@@ -25,8 +25,10 @@ from lmcache.inprocess.v1.storage_backend.job_executor.pq_executor import (
 from lmcache.inprocess.v1.storage_backend.local_cpu_backend import LocalCPUBackend
 from lmcache.v1.common.logging import init_logger
 from lmcache.v1.common.utils import _lmcache_nvtx_annotate
-from lmcache.v1.memory_allocators.mixed_memory_allocator import MixedMemoryAllocator
 from lmcache.v1.memory_management import MemoryObj
+from lmcache.v1.server_common.memory.allocators.mixed_memory_allocator import (
+    MixedMemoryAllocator,
+)
 
 logger = init_logger(__name__)
 
